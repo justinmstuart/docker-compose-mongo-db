@@ -12,6 +12,14 @@ updates:
         patterns:
           - "*"
 
-  # The MongoDB base image is pinned in docker-compose.yml (mongo:8.0).
-  # Dependabot's docker ecosystem only scans Dockerfiles, so bump the tag
-  # manually and verify the change with `make clean && make start`.
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore"
+
+  # Tracks the MongoDB image tag pinned in docker-compose.yml (mongo:8.0).
+  # Dependabot supports version updates for Compose images but not security
+  # updates; review MongoDB security advisories and bump the tag manually
+  # when needed, then verify with `make clean && make start`.
