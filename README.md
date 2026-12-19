@@ -9,7 +9,7 @@ This project uses Docker Compose to set up a MongoDB database.
 ## Prerequisites
 
 - Docker
-- Docker Compose
+- Docker Compose (v2, using `docker compose`)
 
 ## Makefile Commands
 
@@ -34,11 +34,11 @@ Port: 27017
 
 Create `.env` file in root of project.
 
-```
+```env
 # Docker Container
-MONGO_CONTAINER_NAME: your_container_name
+MONGO_CONTAINER_NAME=your_container_name
 
 # DB
-MONGO_INITDB_ROOT_USERNAME: your_username
-MONGO_INITDB_ROOT_PASSWORD: your_password
+MONGO_INITDB_ROOT_USERNAME=your_username
+MONGO_INITDB_ROOT_PASSWORD=your_password
 ```
