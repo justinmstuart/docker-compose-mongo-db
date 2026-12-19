@@ -42,3 +42,7 @@ MONGO_CONTAINER_NAME=your_container_name
 MONGO_INITDB_ROOT_USERNAME=your_username
 MONGO_INITDB_ROOT_PASSWORD=your_password
 ```
+
+## Maintenance
+
+Dependabot is configured in `.github/dependabot.yml` for GitHub Actions updates. The MongoDB base image is pinned in `docker-compose.yml` (`mongo:8.0`); Dependabot's Docker ecosystem does not scan Compose-only repositories, so bump the pinned tag manually when needed and verify the change with `make clean && make start` and a query against the seeded `test_db.users` collection.

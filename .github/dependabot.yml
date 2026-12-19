@@ -1,0 +1,17 @@
+version: 2
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  # The MongoDB base image is pinned in docker-compose.yml (mongo:8.0).
+  # Dependabot's docker ecosystem only scans Dockerfiles, so bump the tag
+  # manually and verify the change with `make clean && make start`.
