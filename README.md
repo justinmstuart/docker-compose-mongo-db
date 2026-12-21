@@ -6,10 +6,22 @@
 
 This project uses Docker Compose to set up a MongoDB database.
 
+## Demo
+
+```bash
+make start
+docker compose exec database mongosh -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" \
+  --authenticationDatabase admin --quiet \
+  --eval "db.getSiblingDB('test_db').users.find({}, {_id:0, name:1, role:1}).toArray()"
+```
+
+![Terminal demo: docker compose starts the mongo:9.0 container, docker compose ps shows it running, and mongosh returns the Alice and Bob documents seeded by init.sh](docs/demo.png)
+
 ## Prerequisites
 
 - Docker
 - Docker Compose (v2, using `docker compose`)
+- LF line endings for `init.sh` (pinned by `.gitattributes`; on Windows with `core.autocrlf=true`, re-checkout the file if the `test_db.users` seed is missing and the container log shows `$'\r': command not found`)
 
 ## Makefile Commands
 
@@ -45,4 +57,4 @@ MONGO_INITDB_ROOT_PASSWORD=your_password
 
 ## Maintenance
 
-Dependabot is configured in `.github/dependabot.yml` for GitHub Actions updates and Docker Compose image tags. It opens weekly version-update PRs for the MongoDB image pinned in `docker-compose.yml` (`mongo:8.0`). Dependabot does not support security updates for the `docker-compose` ecosystem, so watch MongoDB security advisories and bump the pinned tag manually when a security release requires it. Verify any image change with `make clean && make start` and a query against the seeded `test_db.users` collection.
+Dependabot is configured in `.github/dependabot.yml` for GitHub Actions updates and Docker Compose image tags. It opens weekly version-update PRs for the MongoDB image pinned in `docker-compose.yml` (`mongo:9.0`). Dependabot does not support security updates for the `docker-compose` ecosystem, so watch MongoDB security advisories and bump the pinned tag manually when a security release requires it. Verify any image change with `make clean && make start` and a query against the seeded `test_db.users` collection.
