@@ -19,7 +19,7 @@ updates:
     commit-message:
       prefix: "chore"
 
-  # Tracks the MongoDB image tag pinned in docker-compose.yml (mongo:8.0).
+  # Tracks the MongoDB image tag pinned in docker-compose.yml.
   # Dependabot supports version updates for Compose images but not security
   # updates; review MongoDB security advisories and bump the tag manually
   # when needed, then verify with `make clean && make start`.

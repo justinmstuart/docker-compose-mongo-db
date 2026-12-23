@@ -10,10 +10,12 @@ This project uses Docker Compose to set up a MongoDB database.
 
 ```bash
 make start
-docker compose exec database mongosh -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" \
+docker compose exec database sh -c 'mongosh -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" \
   --authenticationDatabase admin --quiet \
-  --eval "db.getSiblingDB('test_db').users.find({}, {_id:0, name:1, role:1}).toArray()"
+  --eval "db.getSiblingDB(\"test_db\").users.find({}, {_id:0, name:1, role:1}).toArray()"'
 ```
+
+`make start` reads `.env` for Compose interpolation but does not export those variables into your shell. Running `mongosh` through `sh -c` inside the container evaluates the variables from the container's environment. The outer command uses single quotes so your host shell does not expand them first.
 
 ![Terminal demo: docker compose starts the mongo:9.0 container, docker compose ps shows it running, and mongosh returns the Alice and Bob documents seeded by init.sh](docs/demo.png)
 
